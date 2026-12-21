@@ -27,12 +27,12 @@ jobs:
 
       - name: Install web dependencies & build dist
         run: |
-          npm install
+          npm install --legacy-peer-deps --no-audit --no-fund
           npm run build
 
       - name: Initialize Capacitor Android project
         run: |
-          npm install --no-save @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+          npm install --no-save --legacy-peer-deps --no-audit --no-fund @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
           npx cap add android
           npx cap sync android
 
@@ -45,7 +45,7 @@ jobs:
             let xml = fs.readFileSync(p, "utf8");
             if (!xml.includes("android:screenOrientation")) {
               xml = xml.replace(
-                "<activity",
+                /<activity\b/,
                 "<activity\n            android:screenOrientation=\"sensorLandscape\""
               );
             }
@@ -56,6 +56,7 @@ jobs:
         run: |
           for dir in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
             mkdir -p "android/app/src/main/res/$dir"
+            rm -f "android/app/src/main/res/$dir"/ic_launcher*.webp
             cp public/pwa-512x512.png "android/app/src/main/res/$dir/ic_launcher.png"
             cp public/pwa-512x512.png "android/app/src/main/res/$dir/ic_launcher_round.png"
             cp public/pwa-maskable-512x512.png "android/app/src/main/res/$dir/ic_launcher_foreground.png"
@@ -64,9 +65,12 @@ jobs:
       - name: Assemble Android Debug APK
         working-directory: android
         run: |
-          if [ -n "$ANDROID_HOME" ]; then echo "sdk.dir=$ANDROID_HOME" > local.properties; fi
+          if [ -n "$ANDROID_HOME" ]; then
+            echo "sdk.dir=$ANDROID_HOME" > local.properties
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+          fi
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --no-daemon
 
       - name: Upload SkyBurner-debug.apk artifact
         uses: actions/upload-artifact@v4
