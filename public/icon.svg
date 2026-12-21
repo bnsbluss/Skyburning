@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" shape-rendering="crispEdges">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="68%">
+      <stop offset="0%" stop-color="#2a1622"/>
+      <stop offset="55%" stop-color="#141824"/>
+      <stop offset="100%" stop-color="#0a0c12"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <!-- Glowing Orbital Sun & Star Pixels -->
+  <circle cx="384" cy="128" r="56" fill="#ff7a22" opacity="0.28"/>
+  <circle cx="384" cy="128" r="36" fill="#ff9e2c" opacity="0.55"/>
+  <rect x="84" y="92" width="10" height="10" fill="#ffe066"/>
+  <rect x="132" y="142" width="8" height="8" fill="#38e0ff"/>
+  <rect x="412" y="210" width="8" height="8" fill="#ffe066"/>
+  <rect x="96" y="376" width="10" height="10" fill="#ff6628"/>
+  <!-- Outer Tactical Ring -->
+  <rect x="44" y="44" width="424" height="424" fill="none" stroke="#ff9a2e" stroke-width="8" opacity="0.55"/>
+  <rect x="56" y="56" width="400" height="400" fill="none" stroke="#78ff2b" stroke-width="4" opacity="0.35"/>
+  <!-- Twin Afterburner Plumes -->
+  <polygon points="210,334 242,334 226,436" fill="#ff5416"/>
+  <polygon points="216,334 236,334 226,406" fill="#ffe066"/>
+  <polygon points="270,334 302,334 286,436" fill="#ff5416"/>
+  <polygon points="276,334 296,334 286,406" fill="#ffe066"/>
+  <!-- Swept Fighter Wings -->
+  <polygon points="256,112 396,298 378,328 296,304 296,334 216,334 216,304 134,328 116,298" fill="#b8241c"/>
+  <polygon points="256,128 376,292 296,290 216,290 136,292" fill="#e84b26"/>
+  <!-- Forward Wingtip Ivory Tusks & Cannons -->
+  <rect x="128" y="220" width="14" height="86" fill="#ffe066"/>
+  <rect x="370" y="220" width="14" height="86" fill="#ffe066"/>
+  <rect x="176" y="206" width="12" height="72" fill="#8fa2b8"/>
+  <rect x="324" y="206" width="12" height="72" fill="#8fa2b8"/>
+  <!-- Center Fuselage Spine -->
+  <polygon points="256,92 292,216 286,334 226,334 220,216" fill="#d93622"/>
+  <polygon points="256,98 274,210 270,322 242,322 238,210" fill="#ff7c2c"/>
+  <!-- Cockpit Canopy + Gold Visor -->
+  <rect x="236" y="180" width="40" height="58" fill="#182230"/>
+  <rect x="242" y="186" width="28" height="30" fill="#38e0ff"/>
+  <rect x="246" y="192" width="20" height="14" fill="#ffe066"/>
+  <!-- Twin Tail Fins -->
+  <rect x="206" y="274" width="16" height="58" fill="#2a3444"/>
+  <rect x="290" y="274" width="16" height="58" fill="#2a3444"/>
+</svg>

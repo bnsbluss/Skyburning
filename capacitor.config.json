@@ -1,0 +1,14 @@
+{
+  "appId": "com.skyburner.game",
+  "appName": "Sky Burner",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#0a0c12",
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  }
+}
