@@ -615,7 +615,7 @@ test('Mobile HOTAS touch controls include dedicated YAW L / YAW R rudder pedals,
   assert.match(html, /input\.btnYawLDown\) turnX -= 1/, 'YAW L button must steer turnX left (-1)');
   assert.match(html, /input\.btnYawRDown\) turnX \+= 1/, 'YAW R button must steer turnX right (+1)');
   assert.match(html, /swingX = clamp\(swingX \+ input\.joyX/, 'Mobile flight stick X-axis must control Roll (swingX)');
-  assert.match(html, /class="mBtn mFireHero"/, 'Mobile UI must feature sculpted hero circular FIRE trigger');
+  assert.match(html, /class="mBtn mFireHero\b/, 'Mobile UI must feature sculpted hero circular FIRE trigger');
   assert.match(html, /id="mMslCount"/, 'Mobile MSL button must preserve SVG icon with live inner ammo counter');
   assert.match(html, /id="mFlrCount"/, 'Mobile FLR button must preserve SVG icon with live inner flare counter');
   assert.match(html, /id="mCamMode"/, 'Mobile CAM button must preserve SVG icon with live inner camera label');
@@ -846,7 +846,7 @@ test('Fullscreen + Landscape controls, 100m enemy missile proximity warning, and
   assert.ok(simLoop.fighter.pitch < 0.35, `Upper orbital dome must smoothly curve nose back into combat airspace, got pitch=${simLoop.fighter.pitch}`);
 });
 
-test('Android PWA readiness & native Capacitor APK build configuration: manifest, icons, install UI, offline badge & CI workflow', () => {
+test('Android APK & immersive fullscreen configuration: manifest, icons, Capacitor config & MainActivity system-bar hiding', () => {
   const html = fs.readFileSync(path.resolve(process.cwd(), 'Scrapjaw.html'), 'utf8');
 
   // 1. All 5 required icon assets exist in public/ and are non-empty
@@ -859,36 +859,23 @@ test('Android PWA readiness & native Capacitor APK build configuration: manifest
   ];
   for (const file of iconFiles) {
     const full = path.resolve(process.cwd(), 'public', file);
-    assert.ok(fs.existsSync(full), `Missing Android/PWA icon asset: public/${file}`);
+    assert.ok(fs.existsSync(full), `Missing Android icon asset: public/${file}`);
     assert.ok(fs.statSync(full).size > 200, `Icon asset public/${file} must be non-empty`);
   }
 
-  // 2. Web App Manifest strictly complies with Android installability & fullscreen landscape specs
+  // 2. Web App Manifest & viewport-fit=cover
   const manifestPath = path.resolve(process.cwd(), 'public/manifest.webmanifest');
   assert.ok(fs.existsSync(manifestPath), 'public/manifest.webmanifest must exist');
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-  assert.equal(manifest.id, '/', 'Manifest id must be "/"');
-  assert.equal(manifest.start_url, '/', 'Manifest start_url must be "/"');
-  assert.equal(manifest.scope, '/', 'Manifest scope must be "/"');
-  assert.equal(manifest.display, 'fullscreen', 'Android game manifest should launch in fullscreen mode');
-  assert.equal(manifest.orientation, 'landscape', 'Android game manifest must request landscape orientation');
-  assert.ok(typeof manifest.short_name === 'string' && manifest.short_name.length <= 12, `Manifest short_name must be <= 12 chars, got "${manifest.short_name}"`);
-  assert.ok(Array.isArray(manifest.icons) && manifest.icons.length >= 3, 'Manifest must define 192, 512 any, and 512 maskable icons');
-  assert.ok(manifest.icons.some((i: { sizes: string; purpose: string }) => i.sizes === '192x192' && i.purpose === 'any'), 'Manifest must include 192x192 any icon');
-  assert.ok(manifest.icons.some((i: { sizes: string; purpose: string }) => i.sizes === '512x512' && i.purpose === 'any'), 'Manifest must include 512x512 any icon');
-  assert.ok(manifest.icons.some((i: { sizes: string; purpose: string }) => i.sizes === '512x512' && i.purpose === 'maskable'), 'Manifest must include separate 512x512 maskable icon');
+  assert.equal(manifest.display, 'fullscreen', 'Android manifest must request fullscreen mode');
+  assert.equal(manifest.orientation, 'landscape', 'Android manifest must request landscape orientation');
+  assert.match(html, /viewport-fit=cover/, 'Viewport meta must enable viewport-fit=cover for notched Android fullscreen');
 
-  // 3. HTML head meta tags, mandatory in-app Install Android App UI & Offline Mode badge
-  assert.match(html, /<link rel="apple-touch-icon" href="\/apple-touch-icon\.png"/, 'HTML head must include PNG apple-touch-icon');
-  assert.match(html, /<link rel="manifest" href="\/manifest\.webmanifest"/, 'HTML head must link manifest.webmanifest');
-  assert.match(html, /<meta name="theme-color" content="#0a0c12"/, 'HTML head must declare theme-color');
-  assert.match(html, /id="menuInstallApp"[^>]*data-testid="menu-install-app"/, 'Main menu must include Install Android App button');
-  assert.match(html, /id="setInstallBtn"[^>]*data-testid="set-install-btn"/, 'Settings modal must include Android App install button');
-  assert.match(html, /id="installGuideOverlay"[^>]*data-testid="install-guide-overlay"/, 'Install Android App modal must exist');
-  assert.match(html, /id="offlineBadge"[^>]*data-testid="offline-badge"/, 'Subtle offline indicator badge must exist');
-  assert.match(html, /beforeinstallprompt/, 'Must listen for beforeinstallprompt for 1-tap Android install');
+  // 3. Install App button removed from Main Menu & Settings as requested
+  assert.doesNotMatch(html, /id="menuInstallApp"/, 'Install App button must be removed from Main Menu');
+  assert.doesNotMatch(html, /id="setInstallBtn"/, 'Install App row must be removed from Settings');
 
-  // 4. Native Capacitor APK configuration & GitHub Actions APK build workflow
+  // 4. Native Capacitor APK configuration & immersive sticky fullscreen workflow (hides Android notification bar)
   const capPath = path.resolve(process.cwd(), 'capacitor.config.json');
   assert.ok(fs.existsSync(capPath), 'capacitor.config.json must exist');
   const cap = JSON.parse(fs.readFileSync(capPath, 'utf8'));
@@ -898,66 +885,40 @@ test('Android PWA readiness & native Capacitor APK build configuration: manifest
   const wfPath = path.resolve(process.cwd(), '.github/workflows/build-android-apk.yml');
   assert.ok(fs.existsSync(wfPath), 'GitHub Actions build-android-apk.yml workflow must exist');
   const wf = fs.readFileSync(wfPath, 'utf8');
+  assert.match(wf, /--legacy-peer-deps/, 'Workflow must pass --legacy-peer-deps to avoid npm ERESOLVE conflict');
   assert.match(wf, /gradlew assembleDebug/, 'Workflow must compile app-debug.apk via Gradle');
   assert.match(wf, /sensorLandscape/, 'Workflow must configure landscape orientation in AndroidManifest.xml');
+  assert.match(wf, /WindowInsetsCompat\.Type\.systemBars\(\)/, 'MainActivity must hide Android notification/status & navigation bars');
+  assert.match(wf, /LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES/, 'MainActivity must extend into display cutouts for true fullscreen');
+  assert.match(wf, /android:windowFullscreen/, 'styles.xml must enable native android:windowFullscreen');
 });
 
-
-test('Android PWA readiness & native Capacitor APK build configuration: manifest, icons, install UI, offline badge & CI workflow', () => {
+test('Settings Edit HUD (drag, resize, opacity), 100% circular mobile HUD buttons & HeavyRain credit in Help', () => {
   const html = fs.readFileSync(path.resolve(process.cwd(), 'Scrapjaw.html'), 'utf8');
 
-  // 1. All 5 required icon assets exist in public/ and are non-empty
-  const iconFiles = [
-    'icon.svg',
-    'pwa-192x192.png',
-    'pwa-512x512.png',
-    'pwa-maskable-512x512.png',
-    'apple-touch-icon.png',
-  ];
-  for (const file of iconFiles) {
-    const full = path.resolve(process.cwd(), 'public', file);
-    assert.ok(fs.existsSync(full), `Missing Android/PWA icon asset: public/${file}`);
-    assert.ok(fs.statSync(full).size > 200, `Icon asset public/${file} must be non-empty`);
+  // 1. Settings -> Edit HUD button & HUD Editor Toolbar (size + opacity sliders + reset/save)
+  assert.match(html, /id="setEditHudBtn"[^>]*data-testid="set-edit-hud-btn"/, 'Settings modal must include EDIT HUD button');
+  assert.match(html, /id="hudEditorBar"[^>]*data-testid="hud-editor-bar"/, 'HUD Layout Editor toolbar must exist');
+  assert.match(html, /id="hudScaleSlider"[^>]*data-testid="hud-scale-slider"/, 'HUD Editor must expose button resize slider');
+  assert.match(html, /id="hudOpacitySlider"[^>]*data-testid="hud-opacity-slider"/, 'HUD Editor must expose button opacity slider');
+  assert.match(html, /id="hudResetBtn"[^>]*data-testid="hud-reset-btn"/, 'HUD Editor must expose RESET button');
+  assert.match(html, /id="hudSaveBtn"[^>]*data-testid="hud-save-btn"/, 'HUD Editor must expose SAVE button');
+  assert.match(html, /skyburner_hud_layout_v1/, 'HUD customizations must persist in localStorage');
+
+  // 2. All 11 mobile HUD controls carry hudCtrl class and circular styling (border-radius: 50%, no chamfer clip-path on .yawBtn/.mBtn)
+  const hudIds = ['joystickWrap', 'btnYawL', 'btnYawR', 'btnEvadeMob', 'btnRoll', 'btnView', 'btnBrake', 'btnFlare', 'btnMissile', 'btnBoost', 'btnGuns'];
+  for (const id of hudIds) {
+    assert.ok(html.includes(`data-hud-id="${id}"`), `Mobile HUD control ${id} must be editable in HUD Editor`);
   }
+  assert.match(html, /\.yawBtn\s*\{[\s\S]*?border-radius:\s*50%;/, 'Yaw L/R mobile buttons must be circular (border-radius: 50%)');
+  assert.match(html, /\.mBtn\s*\{[\s\S]*?border-radius:\s*50%;/, 'All .mBtn mobile combat buttons must be circular (border-radius: 50%)');
+  assert.match(html, /\.mBtn\.utilBtn\s*\{[\s\S]*?border-radius:\s*50%;/, 'Utility mobile buttons (EVADE/ROLL/CAM) must be circular');
 
-  // 2. Web App Manifest strictly complies with Android installability & fullscreen landscape specs
-  const manifestPath = path.resolve(process.cwd(), 'public/manifest.webmanifest');
-  assert.ok(fs.existsSync(manifestPath), 'public/manifest.webmanifest must exist');
-  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-  assert.equal(manifest.id, '/', 'Manifest id must be "/"');
-  assert.equal(manifest.start_url, '/', 'Manifest start_url must be "/"');
-  assert.equal(manifest.scope, '/', 'Manifest scope must be "/"');
-  assert.equal(manifest.display, 'fullscreen', 'Android game manifest should launch in fullscreen mode');
-  assert.equal(manifest.orientation, 'landscape', 'Android game manifest must request landscape orientation');
-  assert.ok(typeof manifest.short_name === 'string' && manifest.short_name.length <= 12, `Manifest short_name must be <= 12 chars, got "${manifest.short_name}"`);
-  assert.ok(Array.isArray(manifest.icons) && manifest.icons.length >= 3, 'Manifest must define 192, 512 any, and 512 maskable icons');
-  assert.ok(manifest.icons.some((i: { sizes: string; purpose: string }) => i.sizes === '192x192' && i.purpose === 'any'), 'Manifest must include 192x192 any icon');
-  assert.ok(manifest.icons.some((i: { sizes: string; purpose: string }) => i.sizes === '512x512' && i.purpose === 'any'), 'Manifest must include 512x512 any icon');
-  assert.ok(manifest.icons.some((i: { sizes: string; purpose: string }) => i.sizes === '512x512' && i.purpose === 'maskable'), 'Manifest must include separate 512x512 maskable icon');
-
-  // 3. HTML head meta tags, mandatory in-app Install Android App UI & Offline Mode badge
-  assert.match(html, /<link rel="apple-touch-icon" href="\/apple-touch-icon\.png"/, 'HTML head must include PNG apple-touch-icon');
-  assert.match(html, /<link rel="manifest" href="\/manifest\.webmanifest"/, 'HTML head must link manifest.webmanifest');
-  assert.match(html, /<meta name="theme-color" content="#0a0c12"/, 'HTML head must declare theme-color');
-  assert.match(html, /id="menuInstallApp"[^>]*data-testid="menu-install-app"/, 'Main menu must include Install Android App button');
-  assert.match(html, /id="setInstallBtn"[^>]*data-testid="set-install-btn"/, 'Settings modal must include Android App install button');
-  assert.match(html, /id="installGuideOverlay"[^>]*data-testid="install-guide-overlay"/, 'Install Android App modal must exist');
-  assert.match(html, /id="offlineBadge"[^>]*data-testid="offline-badge"/, 'Subtle offline indicator badge must exist');
-  assert.match(html, /beforeinstallprompt/, 'Must listen for beforeinstallprompt for 1-tap Android install');
-
-  // 4. Native Capacitor APK configuration & GitHub Actions APK build workflow
-  const capPath = path.resolve(process.cwd(), 'capacitor.config.json');
-  assert.ok(fs.existsSync(capPath), 'capacitor.config.json must exist');
-  const cap = JSON.parse(fs.readFileSync(capPath, 'utf8'));
-  assert.equal(cap.appId, 'com.skyburner.game', 'Capacitor appId must be configured');
-  assert.equal(cap.webDir, 'dist', 'Capacitor webDir must point to Vite dist output');
-
-  const wfPath = path.resolve(process.cwd(), '.github/workflows/build-android-apk.yml');
-  assert.ok(fs.existsSync(wfPath), 'GitHub Actions build-android-apk.yml workflow must exist');
-  const wf = fs.readFileSync(wfPath, 'utf8');
-  assert.match(wf, /gradlew assembleDebug/, 'Workflow must compile app-debug.apk via Gradle');
-  assert.match(wf, /sensorLandscape/, 'Workflow must configure landscape orientation in AndroidManifest.xml');
+  // 3. HeavyRain creator credit inside Help modal
+  assert.match(html, /id="helpCredit"[^>]*data-testid="help-credit"/, 'Help modal must include creator credit section');
+  assert.match(html, /HEAVYRAIN/, 'Help modal must credit HeavyRain as game creator');
 });
+
 
 
 

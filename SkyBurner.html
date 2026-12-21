@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <title>Sky Burner — Orbital Interceptor</title>
 <meta name="description" content="Sky Burner: fast 3D pixel-art orbital arcade flight combat across three galactic sectors." />
 <meta property="og:title" content="Sky Burner — Orbital Interceptor" />
@@ -722,61 +722,61 @@
     display: none !important;
   }
 
-  /* Dedicated Rudder / Yaw Left & Right Pedals above the Flight Stick */
+  /* Dedicated Circular Rudder / Yaw Left & Right Buttons above the Flight Stick */
   .yawBar {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 10px;
     pointer-events: auto;
   }
   .yawBtn {
     appearance: none;
     position: relative;
     display: inline-flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 5px;
-    min-width: 66px;
-    min-height: 44px;
-    padding: 6px 10px;
-    background: linear-gradient(165deg, rgba(20, 32, 48, 0.88), rgba(8, 13, 21, 0.94));
+    gap: 2px;
+    width: 54px;
+    height: 54px;
+    padding: 4px;
+    border-radius: 50%;
+    clip-path: none;
+    background: radial-gradient(circle at 38% 32%, rgba(24, 42, 64, 0.90) 0%, rgba(8, 13, 21, 0.95) 100%);
     color: #d6f4ff;
-    border: 1px solid rgba(56, 224, 255, 0.45);
-    box-shadow: inset 0 1px 0 rgba(160, 240, 255, 0.28), 0 4px 12px rgba(0, 0, 0, 0.55);
+    border: 2px solid rgba(56, 224, 255, 0.58);
+    box-shadow: inset 0 1px 2px rgba(160, 240, 255, 0.28), 0 4px 12px rgba(0, 0, 0, 0.58);
     font-family: monospace;
-    font-size: 10px;
+    font-size: 8px;
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     white-space: nowrap;
     cursor: pointer;
     touch-action: none;
     transition: transform 80ms cubic-bezier(0.16, 1, 0.3, 1), background 100ms ease, border-color 100ms ease, box-shadow 100ms ease;
   }
-  .yawBtn.yawLeft {
-    clip-path: polygon(12px 0, 100% 0, 100% 100%, 0 100%, 0 12px);
-    padding-left: 12px;
-  }
-  .yawBtn.yawRight {
-    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
-    padding-right: 12px;
-  }
   .yawBtn svg {
-    width: 14px;
-    height: 14px;
+    width: 15px;
+    height: 15px;
     stroke: #38e0ff;
     fill: none;
     stroke-width: 2.3;
     stroke-linecap: round;
     stroke-linejoin: round;
     flex: 0 0 auto;
+    pointer-events: none;
+  }
+  .yawBtn span {
+    pointer-events: none;
+    line-height: 1;
   }
   .yawBtn:active, .yawBtn.active {
-    transform: scale(0.94);
-    background: linear-gradient(165deg, rgba(16, 86, 118, 0.96), rgba(8, 38, 56, 0.98));
+    transform: translate(var(--hud-tx, 0px), var(--hud-ty, 0px)) scale(calc(var(--hud-scale, 1) * 0.93));
+    background: radial-gradient(circle at 38% 32%, rgba(20, 102, 138, 0.96) 0%, rgba(8, 38, 56, 0.98) 100%);
     border-color: #9bf3ff;
     color: #ffffff;
-    box-shadow: inset 0 0 14px rgba(56, 224, 255, 0.45), 0 0 16px rgba(56, 224, 255, 0.42);
+    box-shadow: inset 0 0 14px rgba(56, 224, 255, 0.45), 0 0 16px rgba(56, 224, 255, 0.48);
   }
   .yawBtn:active svg, .yawBtn.active svg {
     stroke: #ffffff;
@@ -902,7 +902,7 @@
     pointer-events: auto;
   }
 
-  /* Sculpted Cockpit Tactile Buttons (.mBtn) */
+  /* Circular Tactile Cockpit HUD Buttons (.mBtn — 100% Round) */
   .mBtn {
     appearance: none;
     position: relative;
@@ -911,18 +911,19 @@
     align-items: center;
     justify-content: center;
     gap: 2px;
-    min-width: 50px;
-    min-height: 48px;
-    padding: 5px 8px;
-    background: linear-gradient(160deg, rgba(28, 38, 54, 0.88), rgba(10, 14, 22, 0.94));
+    width: 54px;
+    height: 54px;
+    padding: 4px;
+    border-radius: 50%;
+    clip-path: none;
+    background: radial-gradient(circle at 38% 32%, rgba(34, 46, 66, 0.90) 0%, rgba(10, 14, 22, 0.95) 100%);
     color: #f4ebd4;
-    border: 1px solid rgba(217, 140, 43, 0.52);
-    clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
-    box-shadow: inset 0 1px 0 rgba(255, 232, 178, 0.26), 0 4px 12px rgba(0, 0, 0, 0.56);
+    border: 2px solid rgba(217, 140, 43, 0.58);
+    box-shadow: inset 0 1px 2px rgba(255, 232, 178, 0.28), 0 4px 12px rgba(0, 0, 0, 0.58);
     font-family: monospace;
-    font-size: 9px;
+    font-size: 8.5px;
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     white-space: nowrap;
     cursor: pointer;
@@ -930,8 +931,8 @@
     transition: transform 80ms cubic-bezier(0.16, 1, 0.3, 1), background 100ms ease, border-color 100ms ease, box-shadow 100ms ease;
   }
   .mBtn svg {
-    width: 18px;
-    height: 18px;
+    width: 17px;
+    height: 17px;
     stroke: currentColor;
     fill: none;
     stroke-width: 2;
@@ -946,7 +947,7 @@
   .mBtn .mBadge {
     position: absolute;
     top: 3px;
-    right: 4px;
+    right: 6px;
     font-size: 9px;
     font-weight: 700;
     color: #ffe066;
@@ -954,116 +955,122 @@
     pointer-events: none;
   }
   .mBtn:active, .mBtn.active {
-    transform: scale(0.93);
+    transform: translate(var(--hud-tx, 0px), var(--hud-ty, 0px)) scale(calc(var(--hud-scale, 1) * 0.93));
   }
   .mBtn:focus-visible {
     outline: 2px solid #78ff2b;
     outline-offset: 2px;
   }
 
-  /* Compact Utility Switches (ROLL / CAM) */
+  /* Circular Utility Switches (EVADE / ROLL / CAM) */
   .mBtn.utilBtn {
-    flex-direction: row;
-    gap: 5px;
-    min-width: 62px;
-    min-height: 36px;
-    padding: 5px 10px;
-    border-color: rgba(146, 172, 204, 0.45);
+    flex-direction: column;
+    gap: 2px;
+    width: 50px;
+    height: 50px;
+    padding: 4px;
+    border-radius: 50%;
+    border-color: rgba(146, 172, 204, 0.52);
     color: #dbe6f4;
+    font-size: 8px;
   }
   .mBtn.utilBtn svg {
-    width: 14px;
-    height: 14px;
+    width: 15px;
+    height: 15px;
     stroke: #9ec5f0;
   }
   .mBtn.utilBtn:active, .mBtn.utilBtn.active {
-    background: linear-gradient(160deg, rgba(36, 72, 98, 0.94), rgba(14, 30, 46, 0.96));
+    background: radial-gradient(circle at 38% 32%, rgba(36, 78, 108, 0.95) 0%, rgba(14, 30, 46, 0.98) 100%);
     border-color: #78ff2b;
     color: #ffffff;
   }
   .mBtn.mEvade {
-    border-color: rgba(255, 204, 51, 0.68);
+    border-color: rgba(255, 204, 51, 0.72);
     color: #ffe899;
   }
   .mBtn.mEvade svg { stroke: #ffe066; }
   .mBtn.mEvade.threat, .pxBtn.evadeThreat {
     border-color: #ff4526;
     border-left-color: #ff4526;
-    background: linear-gradient(160deg, rgba(162, 54, 16, 0.96), rgba(74, 18, 10, 0.98));
+    background: radial-gradient(circle at 38% 32%, rgba(176, 56, 18, 0.96) 0%, rgba(74, 18, 10, 0.98) 100%);
     color: #fff6dc;
-    box-shadow: 0 0 14px rgba(255, 86, 38, 0.72);
+    box-shadow: 0 0 16px rgba(255, 86, 38, 0.78);
     animation: flarePulse 0.42s ease-in-out infinite alternate;
   }
 
-  /* Airbrake Switch (BRK) */
+  /* Circular Airbrake Switch (BRK) */
   .mBtn.mBrake {
     width: 54px;
-    height: 50px;
-    border-color: rgba(56, 224, 255, 0.56);
+    height: 54px;
+    border-radius: 50%;
+    border-color: rgba(56, 224, 255, 0.62);
     color: #b8f5ff;
   }
   .mBtn.mBrake svg { stroke: #38e0ff; }
   .mBtn.mBrake:active, .mBtn.mBrake.active {
-    background: linear-gradient(160deg, rgba(16, 78, 108, 0.95), rgba(8, 30, 46, 0.98));
+    background: radial-gradient(circle at 38% 32%, rgba(18, 86, 118, 0.96) 0%, rgba(8, 30, 46, 0.98) 100%);
     border-color: #9bf3ff;
-    box-shadow: inset 0 0 12px rgba(56, 224, 255, 0.45), 0 0 14px rgba(56, 224, 255, 0.35);
+    box-shadow: inset 0 0 12px rgba(56, 224, 255, 0.45), 0 0 14px rgba(56, 224, 255, 0.4);
   }
 
-  /* Countermeasure Flares Switch (FLR) */
+  /* Circular Countermeasure Flares Switch (FLR) */
   .mBtn.mFlare {
     width: 54px;
-    height: 50px;
-    border-color: rgba(255, 204, 51, 0.62);
+    height: 54px;
+    border-radius: 50%;
+    border-color: rgba(255, 204, 51, 0.68);
     color: #ffea9c;
   }
   .mBtn.mFlare svg { stroke: #ffcc33; }
   .mBtn.mFlare.active {
-    background: linear-gradient(160deg, rgba(148, 72, 12, 0.96), rgba(74, 24, 8, 0.98));
+    background: radial-gradient(circle at 38% 32%, rgba(162, 78, 14, 0.96) 0%, rgba(74, 24, 8, 0.98) 100%);
     border-color: #ffea66;
     color: #ffffff;
-    box-shadow: 0 0 16px rgba(255, 168, 38, 0.72), inset 0 0 12px rgba(255, 224, 102, 0.38);
+    box-shadow: 0 0 18px rgba(255, 168, 38, 0.78), inset 0 0 12px rgba(255, 224, 102, 0.38);
     animation: flarePulse 0.45s ease-in-out infinite alternate;
   }
   @keyframes flarePulse {
-    from { transform: scale(1); }
-    to { transform: scale(1.05); }
+    from { filter: brightness(1); }
+    to { filter: brightness(1.24); }
   }
 
-  /* Homing Missile Ordnance Trigger (MSL) */
+  /* Circular Homing Missile Ordnance Trigger (MSL) */
   .mBtn.mMissile {
     width: 60px;
-    height: 54px;
-    background: linear-gradient(160deg, rgba(84, 24, 20, 0.90), rgba(32, 10, 12, 0.95));
-    border-color: rgba(255, 86, 54, 0.72);
+    height: 60px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 32%, rgba(96, 28, 22, 0.92) 0%, rgba(32, 10, 12, 0.96) 100%);
+    border-color: rgba(255, 86, 54, 0.76);
     color: #ffe2a8;
   }
   .mBtn.mMissile svg { stroke: #ff7847; }
   .mBtn.mMissile:active, .mBtn.mMissile.active {
-    background: linear-gradient(160deg, rgba(146, 34, 22, 0.96), rgba(62, 14, 12, 0.98));
+    background: radial-gradient(circle at 38% 32%, rgba(158, 38, 24, 0.96) 0%, rgba(62, 14, 12, 0.98) 100%);
     border-color: #ffd166;
-    box-shadow: 0 0 16px rgba(255, 72, 38, 0.60), inset 0 0 10px rgba(255, 204, 102, 0.35);
+    box-shadow: 0 0 18px rgba(255, 72, 38, 0.64), inset 0 0 10px rgba(255, 204, 102, 0.35);
   }
 
-  /* Afterburner Thruster Paddle (AB) */
+  /* Circular Afterburner Thruster Trigger (BOOST) */
   .mBtn.mBoost {
-    width: 68px;
-    height: 56px;
-    background: linear-gradient(160deg, rgba(24, 54, 22, 0.90), rgba(10, 24, 14, 0.96));
-    border-color: rgba(120, 255, 43, 0.64);
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 32%, rgba(28, 66, 24, 0.92) 0%, rgba(10, 24, 14, 0.96) 100%);
+    border-color: rgba(120, 255, 43, 0.68);
     color: #d6ff9c;
   }
   .mBtn.mBoost svg { stroke: #78ff2b; width: 20px; height: 20px; }
   .mBtn.mBoost:active, .mBtn.mBoost.active {
-    background: linear-gradient(160deg, rgba(46, 118, 28, 0.96), rgba(16, 48, 14, 0.98));
+    background: radial-gradient(circle at 38% 32%, rgba(52, 130, 32, 0.96) 0%, rgba(16, 48, 14, 0.98) 100%);
     border-color: #d8ff99;
     color: #ffffff;
-    box-shadow: 0 0 18px rgba(120, 255, 43, 0.56), inset 0 0 14px rgba(180, 255, 110, 0.35);
+    box-shadow: 0 0 20px rgba(120, 255, 43, 0.6), inset 0 0 14px rgba(180, 255, 110, 0.35);
   }
 
   /* Hero Circular Primary Gunnery Trigger (FIRE) */
   .mBtn.mFireHero {
-    width: 74px;
-    height: 74px;
+    width: 76px;
+    height: 76px;
     border-radius: 50%;
     clip-path: none;
     background: radial-gradient(circle at 38% 32%, #d44d1e 0%, #8a2212 58%, #420f0b 100%);
@@ -1084,7 +1091,7 @@
     stroke-width: 2.1;
   }
   .mBtn.mFireHero:active, .mBtn.mFireHero.active {
-    transform: scale(0.92);
+    transform: translate(var(--hud-tx, 0px), var(--hud-ty, 0px)) scale(calc(var(--hud-scale, 1) * 0.92));
     background: radial-gradient(circle at 42% 38%, #ff7b29 0%, #b82c12 58%, #5e140a 100%);
     border-color: #fff2a6;
     box-shadow:
@@ -1096,6 +1103,14 @@
     border-color: #ff3824;
     color: #ff9c8a;
     box-shadow: 0 0 16px rgba(255, 42, 24, 0.65);
+  }
+
+  /* Customizable HUD Control Transform & Opacity Layer */
+  .hudCtrl {
+    opacity: var(--hud-opacity, 1);
+    transform: translate(var(--hud-tx, 0px), var(--hud-ty, 0px)) scale(var(--hud-scale, 1));
+    transform-origin: center center;
+    will-change: transform, opacity;
   }
 
   .desktopOnly { display: inline-flex; }
@@ -1119,6 +1134,8 @@
       padding: 6px 9px;
       font-size: 10px;
     }
+  }
+  @media (max-width: 600px) {
     .helpGrid {
       grid-template-columns: 1fr;
     }
@@ -1137,10 +1154,10 @@
       padding: 4px 10px 4px 8px;
     }
     .yawBtn {
-      min-width: 60px;
-      min-height: 38px;
-      padding: 4px 8px;
-      font-size: 9px;
+      width: 46px;
+      height: 46px;
+      padding: 3px;
+      font-size: 7.5px;
     }
     #joystickWrap {
       width: 104px;
@@ -1153,25 +1170,26 @@
       margin-top: -22px;
     }
     .mBtn.mFireHero {
-      width: 64px;
-      height: 64px;
+      width: 66px;
+      height: 66px;
     }
     .mBtn.mBoost {
-      width: 60px;
-      height: 48px;
+      width: 54px;
+      height: 54px;
     }
     .mBtn.mMissile {
-      width: 54px;
-      height: 46px;
+      width: 52px;
+      height: 52px;
     }
     .mBtn.mBrake, .mBtn.mFlare {
-      width: 48px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
     }
     .mBtn.utilBtn {
-      min-height: 32px;
-      min-width: 54px;
-      padding: 4px 8px;
+      width: 44px;
+      height: 44px;
+      padding: 3px;
+      font-size: 7.5px;
     }
     #missileWarn100 {
       top: 40px;
@@ -1297,20 +1315,7 @@
     min-height: 26px;
   }
 
-  /* Android PWA Install Button Accent & Offline Mode Indicator */
-  #menuInstallApp {
-    border-left-color: #38e0ff;
-    background: linear-gradient(155deg, rgba(14, 52, 70, 0.94), rgba(10, 26, 40, 0.96));
-    color: #c8f7ff;
-  }
-  #menuInstallApp:hover {
-    border-left-color: #ffe066;
-    background: linear-gradient(155deg, rgba(22, 74, 96, 0.96), rgba(14, 38, 56, 0.98));
-    color: #ffffff;
-  }
-  #menuInstallApp.isHidden {
-    display: none;
-  }
+  /* Offline Mode Indicator, Help Credits & Interactive HUD Layout Editor */
   #offlineBadge {
     position: fixed;
     left: 50%;
@@ -1341,41 +1346,141 @@
     transform: rotate(45deg);
     flex-shrink: 0;
   }
-  .installSteps {
+  .helpCredit {
     display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin: 8px 0 12px;
-  }
-  .installCard {
-    background: rgba(14, 22, 34, 0.84);
-    border-left: 3px solid #38e0ff;
-    border-top: 1px solid rgba(56, 224, 255, 0.22);
-    border-right: 1px solid rgba(56, 224, 255, 0.18);
-    border-bottom: 1px solid rgba(255, 154, 46, 0.2);
-    padding: 9px 11px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding: 8px 11px;
+    background: linear-gradient(155deg, rgba(16, 28, 44, 0.94), rgba(10, 16, 28, 0.96));
+    border: 1px solid rgba(56, 224, 255, 0.36);
+    border-left: 3px solid #ffe066;
     font-size: 11px;
-    line-height: 1.45;
-    color: #cdd8e8;
+    color: #d6e4f4;
   }
-  .installCardTitle {
+  .helpCreditAuthor {
+    color: #ffe066;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  /* Interactive HUD Overlay Editor Mode */
+  body.hud-editing .mobileLeftPod,
+  body.hud-editing .mobilePad {
+    display: flex !important;
+  }
+  body.hud-editing #btnView {
+    display: inline-flex !important;
+  }
+  body.hud-editing .desktopOnly,
+  body.hud-editing #desktopHint,
+  body.hud-editing .topRightBar,
+  body.hud-editing #radioBanner,
+  body.hud-editing #landscapePrompt {
+    display: none !important;
+  }
+  body.hud-editing #controlsLayer {
+    display: flex !important;
+    justify-content: flex-end !important;
+    z-index: 29;
+  }
+  body.hud-editing #controlsLayer .bottomControls {
+    display: flex !important;
+    margin-top: auto;
+  }
+  body.hud-editing .hudCtrl {
+    cursor: grab !important;
+    outline: 2px dashed rgba(56, 224, 255, 0.55);
+    outline-offset: 4px;
+  }
+  body.hud-editing .hudCtrl.hudSelected {
+    outline: 2.5px solid #ffe066;
+    outline-offset: 5px;
+    box-shadow: 0 0 0 5px rgba(56, 224, 255, 0.32), 0 0 22px rgba(255, 224, 102, 0.65) !important;
+    z-index: 40;
+  }
+  body.hud-editing .hudCtrl.hudDragging {
+    cursor: grabbing !important;
+  }
+  #hudEditorBar {
+    position: fixed;
+    left: 50%;
+    top: 10px;
+    transform: translateX(-50%);
+    z-index: 35;
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    width: min(460px, calc(100vw - 20px));
+    padding: 8px 12px;
+    background: linear-gradient(160deg, rgba(10, 16, 26, 0.96), rgba(14, 24, 38, 0.95));
+    border: 1px solid rgba(56, 224, 255, 0.52);
+    border-top: 2px solid #ffe066;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.78);
+    pointer-events: auto;
+  }
+  #hudEditorBar.open {
+    display: flex;
+  }
+  .hudEdHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.08em;
     color: #ffe066;
-    margin-bottom: 4px;
   }
-  .installStatusLine {
+  .hudEdSub {
     font-size: 10px;
-    letter-spacing: 0.06em;
     color: #7ee8ff;
-    margin-bottom: 8px;
-    padding: 6px 9px;
-    background: rgba(12, 36, 50, 0.68);
-    border-left: 2px solid #38e0ff;
+    font-weight: 700;
   }
-  #btnInstallPromptNow.isHidden {
-    display: none;
+  .hudEdSliders {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 14px;
+  }
+  .hudSliderGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 10px;
+    color: #d6e4f4;
+  }
+  .hudSliderTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    letter-spacing: 0.08em;
+  }
+  .hudSliderTop strong {
+    color: #78ff2b;
+  }
+  .hudSliderGroup input[type="range"] {
+    width: 100%;
+    accent-color: #38e0ff;
+    cursor: pointer;
+    height: 18px;
+  }
+  .hudEdActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .hudEdActions .pxBtn {
+    min-height: 30px;
+    padding: 5px 12px;
+    font-size: 10px;
+  }
+  @media (max-width: 560px) {
+    .hudEdSliders {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
   }
 </style>
 </head>
@@ -1409,16 +1514,16 @@
   <div class="bottomControls">
     <div class="mobileLeftPod" aria-label="Mobile Flight Controls">
       <div class="yawBar" role="group" aria-label="Yaw Rudder Pedals">
-        <button type="button" id="btnYawL" class="yawBtn yawLeft" data-testid="btn-yaw-left" aria-label="Yaw Left" tabindex="-1">
+        <button type="button" id="btnYawL" class="yawBtn yawLeft hudCtrl" data-hud-id="btnYawL" data-hud-name="YAW LEFT" data-testid="btn-yaw-left" aria-label="Yaw Left" tabindex="-1">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 18l-6-6 6-6"/><path d="M19 18l-6-6 6-6"/></svg>
           <span>YAW L</span>
         </button>
-        <button type="button" id="btnYawR" class="yawBtn yawRight" data-testid="btn-yaw-right" aria-label="Yaw Right" tabindex="-1">
-          <span>YAW R</span>
+        <button type="button" id="btnYawR" class="yawBtn yawRight hudCtrl" data-hud-id="btnYawR" data-hud-name="YAW RIGHT" data-testid="btn-yaw-right" aria-label="Yaw Right" tabindex="-1">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6l6 6-6 6"/><path d="M5 6l6 6-6 6"/></svg>
+          <span>YAW R</span>
         </button>
       </div>
-      <div id="joystickWrap" data-testid="mobile-joystick" aria-label="Virtual Flight Stick (Pitch and Roll)">
+      <div id="joystickWrap" class="hudCtrl" data-hud-id="joystickWrap" data-hud-name="FLIGHT STICK" data-testid="mobile-joystick" aria-label="Virtual Flight Stick (Pitch and Roll)">
         <div id="joystickBase">
           <span class="joyAxisTag top" aria-hidden="true">DN</span>
           <span class="joyAxisTag bot" aria-hidden="true">UP</span>
@@ -1451,41 +1556,41 @@
 
     <div class="mobilePad" aria-label="Mobile Tactical Combat Pad">
       <div class="mobileUtilRow">
-        <button type="button" id="btnEvadeMob" class="mBtn utilBtn mEvade" data-testid="btn-evade-mob" aria-label="Spinning Roll Evade" tabindex="-1">
+        <button type="button" id="btnEvadeMob" class="mBtn utilBtn mEvade hudCtrl" data-hud-id="btnEvadeMob" data-hud-name="EVADE" data-testid="btn-evade-mob" aria-label="Spinning Roll Evade" tabindex="-1">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/><path d="M9 7l-5 5 5 5"/><path d="M15 7l5 5-5 5"/></svg>
           <span class="mLbl">EVADE</span>
         </button>
-        <button type="button" id="btnRoll" class="mBtn utilBtn" aria-label="Barrel Roll" tabindex="-1">
+        <button type="button" id="btnRoll" class="mBtn utilBtn hudCtrl" data-hud-id="btnRoll" data-hud-name="BARREL ROLL" aria-label="Barrel Roll" tabindex="-1">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
           <span class="mLbl">ROLL</span>
         </button>
-        <button type="button" id="btnView" class="mBtn utilBtn mobileOnly" aria-label="Switch Camera View" tabindex="-1">
+        <button type="button" id="btnView" class="mBtn utilBtn mobileOnly hudCtrl" data-hud-id="btnView" data-hud-name="CAMERA" aria-label="Switch Camera View" tabindex="-1">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2"/><path d="M20 8V6a2 2 0 0 0-2-2h-2"/><path d="M4 16v2a2 2 0 0 0 2 2h2"/><path d="M20 16v2a2 2 0 0 1-2 2h-2"/><circle cx="12" cy="12" r="3"/></svg>
           <span id="mCamMode" class="mLbl">3RD</span>
         </button>
       </div>
       <div class="mobileRow">
-        <button type="button" id="btnBrake" class="mBtn mBrake" aria-label="Hold Speed Brake" tabindex="-1">
+        <button type="button" id="btnBrake" class="mBtn mBrake hudCtrl" data-hud-id="btnBrake" data-hud-name="AIRBRAKE" aria-label="Hold Speed Brake" tabindex="-1">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15l5-5 5 5"/><path d="M7 10l5-5 5 5"/><path d="M5 19h14"/></svg>
           <span class="mLbl">BRK</span>
         </button>
-        <button type="button" id="btnFlare" class="mBtn mFlare" aria-label="Deploy Countermeasure Flares" tabindex="-1">
+        <button type="button" id="btnFlare" class="mBtn mFlare hudCtrl" data-hud-id="btnFlare" data-hud-name="FLARES" aria-label="Deploy Countermeasure Flares" tabindex="-1">
           <span id="mFlrCount" class="mBadge">6</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4"/><path d="M12 17v4"/><path d="M3 12h4"/><path d="M17 12h4"/><path d="M5.6 5.6l2.8 2.8"/><path d="M15.6 15.6l2.8 2.8"/><path d="M18.4 5.6l-2.8 2.8"/><path d="M8.4 15.6l-2.8 2.8"/><circle cx="12" cy="12" r="2.2"/></svg>
           <span class="mLbl">FLR</span>
         </button>
-        <button type="button" id="btnMissile" class="mBtn mMissile" aria-label="Launch Homing Missile" tabindex="-1">
+        <button type="button" id="btnMissile" class="mBtn mMissile hudCtrl" data-hud-id="btnMissile" data-hud-name="MISSILE" aria-label="Launch Homing Missile" tabindex="-1">
           <span id="mMslCount" class="mBadge">4</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l3.5 5.5v7.5L12 19l-3.5-3V8.5L12 3z"/><path d="M8.5 13L5 16v3l3.5-1.5"/><path d="M15.5 13L19 16v3l-3.5-1.5"/><path d="M12 19v3"/></svg>
           <span class="mLbl">MSL</span>
         </button>
       </div>
       <div class="mobileRow">
-        <button type="button" id="btnBoost" class="mBtn mBoost" aria-label="Hold Afterburner" tabindex="-1">
+        <button type="button" id="btnBoost" class="mBtn mBoost hudCtrl" data-hud-id="btnBoost" data-hud-name="BOOST" aria-label="Hold Afterburner" tabindex="-1">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 13l5-9 5 9"/><path d="M9 18l3-5 3 5"/><path d="M12 16v5"/></svg>
           <span class="mLbl">BOOST</span>
         </button>
-        <button type="button" id="btnGuns" class="mBtn mFireHero" aria-label="Hold to Fire Guns" tabindex="-1">
+        <button type="button" id="btnGuns" class="mBtn mFireHero hudCtrl" data-hud-id="btnGuns" data-hud-name="FIRE" aria-label="Hold to Fire Guns" tabindex="-1">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v4"/><path d="M12 18v4"/><path d="M2 12h4"/><path d="M18 12h4"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
           <span class="mLbl">FIRE</span>
         </button>
@@ -1504,7 +1609,6 @@
     <div class="menuStack">
       <button type="button" id="menuNewGame" class="pxBtn primary">NEW GAME</button>
       <button type="button" id="menuContinue" class="pxBtn">CONTINUE</button>
-      <button type="button" id="menuInstallApp" class="pxBtn" data-testid="menu-install-app">INSTALL ANDROID APP</button>
       <button type="button" id="menuSettings" class="pxBtn">SETTINGS</button>
       <button type="button" id="menuHelp" class="pxBtn">HELP</button>
       <button type="button" id="menuExit" class="pxBtn">EXIT</button>
@@ -1588,8 +1692,8 @@
       <button type="button" id="setFullscreenBtn" class="pxBtn" data-testid="set-fullscreen-btn">OFF</button>
     </div>
     <div class="settingRow">
-      <span>ANDROID APP</span>
-      <button type="button" id="setInstallBtn" class="pxBtn" data-testid="set-install-btn">INSTALL</button>
+      <span>HUD OVERLAY BUTTONS</span>
+      <button type="button" id="setEditHudBtn" class="pxBtn" data-testid="set-edit-hud-btn">EDIT HUD</button>
     </div>
     <div class="menuStack" style="margin-top: 12px;">
       <button type="button" id="btnSettingsClose" class="pxBtn primary">DONE</button>
@@ -1597,30 +1701,26 @@
   </div>
 </div>
 
-<!-- ANDROID APP INSTALL GUIDE MODAL -->
-<div id="installGuideOverlay" class="overlayHost" data-testid="install-guide-overlay" role="dialog" aria-label="Install Android App">
-  <div class="menuPanel wide">
-    <div class="panelTitle">
-      <span>ANDROID APP</span>
-      <span class="panelSub">FULLSCREEN LANDSCAPE</span>
-    </div>
-    <div id="installStatusLine" class="installStatusLine">READY TO INSTALL FOR OFFLINE FULLSCREEN PLAY</div>
-    <div class="installSteps">
-      <div class="installCard">
-        <div class="installCardTitle">ANDROID CHROME (INSTANT INSTALL)</div>
-        <div>1. Open this game in <strong>Chrome on Android</strong>.</div>
-        <div>2. Tap <strong>INSTALL NOW</strong> below (or Chrome menu <strong>⋮ -&gt; Install app / Add to Home screen</strong>).</div>
-        <div>3. Launch <strong>Sky Burner</strong> from your Home Screen in fullscreen landscape mode with offline audio caching.</div>
-      </div>
-      <div class="installCard">
-        <div class="installCardTitle">NATIVE APK PACKAGE (CAPACITOR)</div>
-        <div>Capacitor config (<strong>capacitor.config.json</strong>) and automated GitHub Actions APK workflow (<strong>build-android-apk.yml</strong>) are included in this project for compiling a native <strong>app-debug.apk</strong>.</div>
-      </div>
-    </div>
-    <div class="menuStack">
-      <button type="button" id="btnInstallPromptNow" class="pxBtn primary isHidden" data-testid="btn-install-now">INSTALL NOW</button>
-      <button type="button" id="btnInstallGuideClose" class="pxBtn primary" data-testid="btn-install-close">BACK</button>
-    </div>
+<!-- INTERACTIVE HUD OVERLAY EDITOR TOOLBAR -->
+<div id="hudEditorBar" data-testid="hud-editor-bar" role="dialog" aria-label="HUD Overlay Editor">
+  <div class="hudEdHead">
+    <span>HUD LAYOUT EDITOR</span>
+    <span id="hudSelectedName" class="hudEdSub">FIRE · DRAG BUTTONS TO MOVE</span>
+  </div>
+  <div class="hudEdSliders">
+    <label class="hudSliderGroup">
+      <span class="hudSliderTop"><span>BUTTON SIZE</span><strong id="hudScaleVal">100%</strong></span>
+      <input type="range" id="hudScaleSlider" data-testid="hud-scale-slider" min="60" max="160" step="5" value="100" />
+    </label>
+    <label class="hudSliderGroup">
+      <span class="hudSliderTop"><span>OPACITY</span><strong id="hudOpacityVal">100%</strong></span>
+      <input type="range" id="hudOpacitySlider" data-testid="hud-opacity-slider" min="20" max="100" step="5" value="100" />
+    </label>
+  </div>
+  <div class="hudEdActions">
+    <button type="button" id="hudApplyAllBtn" class="pxBtn" data-testid="hud-apply-all">APPLY TO ALL</button>
+    <button type="button" id="hudResetBtn" class="pxBtn" data-testid="hud-reset-btn">RESET</button>
+    <button type="button" id="hudSaveBtn" class="pxBtn primary" data-testid="hud-save-btn">SAVE &amp; EXIT</button>
   </div>
 </div>
 
@@ -1647,6 +1747,10 @@
     <div class="panelTitle">
       <span>FLIGHT MANUAL</span>
       <span class="panelSub">KEYBOARD &amp; MOBILE</span>
+    </div>
+    <div id="helpCredit" class="helpCredit" data-testid="help-credit">
+      <span>GAME CREATED BY</span>
+      <span class="helpCreditAuthor">HEAVYRAIN</span>
     </div>
     <div class="helpGrid">
       <div class="helpItem"><span class="helpKey">A / D</span><span class="helpDesc">Roll Left / Right (Cam Lock)</span></div>
@@ -9648,12 +9752,16 @@ void main() {
     const setMotionBtn = document.getElementById('setMotionBtn');
     const setQualityBtn = document.getElementById('setQualityBtn');
     const setFullscreenBtn = document.getElementById('setFullscreenBtn');
-    const setInstallBtn = document.getElementById('setInstallBtn');
-    const menuInstallApp = document.getElementById('menuInstallApp');
-    const installGuideOverlay = document.getElementById('installGuideOverlay');
-    const installStatusLine = document.getElementById('installStatusLine');
-    const btnInstallPromptNow = document.getElementById('btnInstallPromptNow');
-    const btnInstallGuideClose = document.getElementById('btnInstallGuideClose');
+    const setEditHudBtn = document.getElementById('setEditHudBtn');
+    const hudEditorBar = document.getElementById('hudEditorBar');
+    const hudSelectedName = document.getElementById('hudSelectedName');
+    const hudScaleSlider = document.getElementById('hudScaleSlider');
+    const hudScaleVal = document.getElementById('hudScaleVal');
+    const hudOpacitySlider = document.getElementById('hudOpacitySlider');
+    const hudOpacityVal = document.getElementById('hudOpacityVal');
+    const hudApplyAllBtn = document.getElementById('hudApplyAllBtn');
+    const hudResetBtn = document.getElementById('hudResetBtn');
+    const hudSaveBtn = document.getElementById('hudSaveBtn');
     const offlineBadge = document.getElementById('offlineBadge');
     const btnFullscreen = document.getElementById('btnFullscreen');
     const landscapePrompt = document.getElementById('landscapePrompt');
@@ -9919,7 +10027,8 @@ void main() {
       sectorOverlay.classList.remove('open');
       settingsOverlay.classList.remove('open');
       helpOverlay.classList.remove('open');
-      if (installGuideOverlay) installGuideOverlay.classList.remove('open');
+      if (hudEditorBar) hudEditorBar.classList.remove('open');
+      document.body.classList.remove('hud-editing');
       pauseOverlay.classList.remove('open');
       gameOverOverlay.classList.remove('open');
       exitOverlay.classList.remove('open');
@@ -10225,10 +10334,13 @@ void main() {
           leaveHangarBack();
           return;
         }
+        if (hudEditMode) {
+          closeHudEditor(true);
+          return;
+        }
         if (
           helpOverlay.classList.contains('open') ||
-          settingsOverlay.classList.contains('open') ||
-          (installGuideOverlay && installGuideOverlay.classList.contains('open'))
+          settingsOverlay.classList.contains('open')
         ) {
           syncMenuOverlays();
           return;
@@ -10292,25 +10404,26 @@ void main() {
     });
 
     // MOBILE VIRTUAL ANALOG JOYSTICK (Pointer-captured multi-touch safe!)
-    const JOY_MAX_R = 36;
     function updateJoystickFromEvent(e) {
       const rect = joystickWrap.getBoundingClientRect();
+      const maxR = Math.max(24, rect.width * 0.30);
       const cx = rect.left + rect.width * 0.5;
       const cy = rect.top + rect.height * 0.5;
       let dx = e.clientX - cx;
       let dy = e.clientY - cy;
       const len = Math.hypot(dx, dy);
-      if (len > JOY_MAX_R) {
-        dx = (dx / len) * JOY_MAX_R;
-        dy = (dy / len) * JOY_MAX_R;
+      if (len > maxR) {
+        dx = (dx / len) * maxR;
+        dy = (dy / len) * maxR;
       }
-      joystickKnob.style.transform = 'translate(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px)';
-      input.joyX = clamp(dx / JOY_MAX_R, -1, 1);
-      input.joyY = clamp(dy / JOY_MAX_R, -1, 1);
+      const scaleInv = (hudLayout.joystickWrap && hudLayout.joystickWrap.scale) ? (1 / hudLayout.joystickWrap.scale) : 1;
+      joystickKnob.style.transform = 'translate(' + (dx * scaleInv).toFixed(1) + 'px, ' + (dy * scaleInv).toFixed(1) + 'px)';
+      input.joyX = clamp(dx / maxR, -1, 1);
+      input.joyY = clamp(dy / maxR, -1, 1);
     }
 
     joystickWrap.addEventListener('pointerdown', (e) => {
-      if (sim.mode !== 'playing') return;
+      if (hudEditMode || sim.mode !== 'playing') return;
       e.preventDefault();
       e.stopPropagation();
       input.joyActive = true;
@@ -10366,6 +10479,7 @@ void main() {
       }
     });
     function onCycleCam(e) {
+      if (hudEditMode) return;
       e.stopPropagation();
       e.currentTarget.blur();
       if (sim.mode === 'playing') cycleCameraView(sim);
@@ -10373,6 +10487,7 @@ void main() {
     btnView.addEventListener('click', onCycleCam);
     btnViewDesk.addEventListener('click', onCycleCam);
     btnRoll.addEventListener('click', (e) => {
+      if (hudEditMode) return;
       e.stopPropagation();
       e.currentTarget.blur();
       if (sim.mode === 'playing') input.pendingRoll = true;
@@ -10389,6 +10504,7 @@ void main() {
     });
     if (btnEvadeMob) {
       btnEvadeMob.addEventListener('click', (e) => {
+        if (hudEditMode) return;
         e.stopPropagation();
         e.currentTarget.blur();
         if (sim.mode === 'playing') {
@@ -10397,6 +10513,7 @@ void main() {
       });
     }
     function onFireMissileBtn(e) {
+      if (hudEditMode) return;
       e.stopPropagation();
       e.currentTarget.blur();
       if (sim.mode === 'playing') input.pendingMissile = true;
@@ -10404,6 +10521,7 @@ void main() {
     btnMissile.addEventListener('click', onFireMissileBtn);
     btnMissileDesk.addEventListener('click', onFireMissileBtn);
     function onDeployFlareBtn(e) {
+      if (hudEditMode) return;
       e.stopPropagation();
       e.currentTarget.blur();
       if (sim.mode === 'playing') input.pendingFlare = true;
@@ -10414,7 +10532,7 @@ void main() {
     function bindHoldButton(btn, prop) {
       let activePid = null;
       const onDown = (e) => {
-        if (sim.mode !== 'playing') return;
+        if (hudEditMode || sim.mode !== 'playing') return;
         e.preventDefault();
         e.stopPropagation();
         activePid = e.pointerId;
@@ -10476,111 +10594,219 @@ void main() {
       autoEnableAudioOnLaunch();
       loadMapAndStart(sv.mapId, sv);
     });
-    // Android PWA Install & Offline Lifecycle
-    let deferredInstallPrompt = null;
-    function isPwaInstalled() {
-      return !!(
-        (window.matchMedia && (
-          window.matchMedia('(display-mode: standalone)').matches ||
-          window.matchMedia('(display-mode: fullscreen)').matches
-        )) ||
-        window.navigator.standalone === true
-      );
+    // =========================================================================
+    // INTERACTIVE HUD OVERLAY EDITOR (DRAG, RESIZE 60%-160%, OPACITY 20%-100%)
+    // =========================================================================
+    const HUD_LAYOUT_KEY = 'skyburner_hud_layout_v1';
+    const HUD_CONTROL_IDS = [
+      'joystickWrap', 'btnYawL', 'btnYawR',
+      'btnEvadeMob', 'btnRoll', 'btnView',
+      'btnBrake', 'btnFlare', 'btnMissile',
+      'btnBoost', 'btnGuns'
+    ];
+    let hudEditMode = false;
+    let hudSelectedId = 'btnGuns';
+    const hudLayout = {};
+
+    function defaultHudItem() {
+      return { dx: 0, dy: 0, scale: 1, opacity: 1 };
     }
-    function updateInstallUI() {
-      const installed = isPwaInstalled();
-      if (menuInstallApp) {
-        menuInstallApp.classList.toggle('isHidden', installed);
-        menuInstallApp.textContent = deferredInstallPrompt
-          ? 'INSTALL ANDROID APP · READY'
-          : 'INSTALL ANDROID APP';
-      }
-      if (setInstallBtn) {
-        setInstallBtn.textContent = installed ? 'INSTALLED' : (deferredInstallPrompt ? 'INSTALL NOW' : 'INSTALL');
-        setInstallBtn.classList.toggle('active', installed || !!deferredInstallPrompt);
-        setInstallBtn.disabled = installed;
-      }
-      if (btnInstallPromptNow) {
-        btnInstallPromptNow.classList.toggle('isHidden', installed || !deferredInstallPrompt);
-      }
-      if (installStatusLine) {
-        installStatusLine.textContent = installed
-          ? 'INSTALLED · RUNNING IN FULLSCREEN APP MODE'
-          : (deferredInstallPrompt
-            ? 'ONE-TAP ANDROID INSTALL AVAILABLE — TAP INSTALL NOW BELOW'
-            : 'OPEN IN ANDROID CHROME TO INSTALL FOR OFFLINE FULLSCREEN PLAY');
+    function loadHudLayout() {
+      let parsed = null;
+      try {
+        const raw = localStorage.getItem(HUD_LAYOUT_KEY);
+        if (raw) parsed = JSON.parse(raw);
+      } catch (_) {}
+      for (const id of HUD_CONTROL_IDS) {
+        const src = parsed && parsed[id] ? parsed[id] : null;
+        hudLayout[id] = {
+          dx: src && Number.isFinite(src.dx) ? clamp(src.dx, -0.95, 0.95) : 0,
+          dy: src && Number.isFinite(src.dy) ? clamp(src.dy, -0.95, 0.95) : 0,
+          scale: src && Number.isFinite(src.scale) ? clamp(src.scale, 0.6, 1.6) : 1,
+          opacity: src && Number.isFinite(src.opacity) ? clamp(src.opacity, 0.2, 1.0) : 1
+        };
       }
     }
+    function persistHudLayout() {
+      try { localStorage.setItem(HUD_LAYOUT_KEY, JSON.stringify(hudLayout)); } catch (_) {}
+    }
+    function applyHudItem(id) {
+      const el = document.getElementById(id);
+      const item = hudLayout[id];
+      if (!el || !item) return;
+      const vw = Math.max(320, window.innerWidth || 1280);
+      const vh = Math.max(240, window.innerHeight || 720);
+      const tx = item.dx * vw;
+      const ty = item.dy * vh;
+      el.style.setProperty('--hud-tx', tx.toFixed(1) + 'px');
+      el.style.setProperty('--hud-ty', ty.toFixed(1) + 'px');
+      el.style.setProperty('--hud-scale', item.scale.toFixed(2));
+      el.style.setProperty('--hud-opacity', item.opacity.toFixed(2));
+    }
+    function applyAllHudItems() {
+      for (const id of HUD_CONTROL_IDS) applyHudItem(id);
+    }
+    function selectHudControl(id) {
+      if (!hudLayout[id]) id = 'btnGuns';
+      hudSelectedId = id;
+      for (const cid of HUD_CONTROL_IDS) {
+        const el = document.getElementById(cid);
+        if (el) el.classList.toggle('hudSelected', hudEditMode && cid === hudSelectedId);
+      }
+      const el = document.getElementById(hudSelectedId);
+      const label = (el && el.dataset && el.dataset.hudName) ? el.dataset.hudName : hudSelectedId;
+      const item = hudLayout[hudSelectedId] || defaultHudItem();
+      if (hudSelectedName) hudSelectedName.textContent = label + ' · DRAG TO MOVE';
+      const pctScale = Math.round(item.scale * 100);
+      const pctOpacity = Math.round(item.opacity * 100);
+      if (hudScaleSlider) hudScaleSlider.value = String(pctScale);
+      if (hudScaleVal) hudScaleVal.textContent = pctScale + '%';
+      if (hudOpacitySlider) hudOpacitySlider.value = String(pctOpacity);
+      if (hudOpacityVal) hudOpacityVal.textContent = pctOpacity + '%';
+    }
+    function openHudEditor() {
+      closeAllOverlays();
+      hudEditMode = true;
+      document.body.classList.add('hud-editing');
+      if (hudEditorBar) hudEditorBar.classList.add('open');
+      applyAllHudItems();
+      selectHudControl(hudSelectedId || 'btnGuns');
+    }
+    function closeHudEditor(returnToSettings) {
+      hudEditMode = false;
+      document.body.classList.remove('hud-editing');
+      if (hudEditorBar) hudEditorBar.classList.remove('open');
+      for (const cid of HUD_CONTROL_IDS) {
+        const el = document.getElementById(cid);
+        if (el) el.classList.remove('hudSelected', 'hudDragging');
+      }
+      persistHudLayout();
+      if (returnToSettings) {
+        closeAllOverlays();
+        updateSettingsUI();
+        settingsOverlay.classList.add('open');
+      } else {
+        syncMenuOverlays();
+      }
+    }
+    function resetHudLayout() {
+      for (const id of HUD_CONTROL_IDS) hudLayout[id] = defaultHudItem();
+      applyAllHudItems();
+      persistHudLayout();
+      if (hudEditMode) selectHudControl(hudSelectedId);
+    }
+
+    // Drag-to-move pointer handlers on every customizable HUD control
+    for (const id of HUD_CONTROL_IDS) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      let dragPid = null;
+      let startClientX = 0;
+      let startClientY = 0;
+      let startDx = 0;
+      let startDy = 0;
+
+      el.addEventListener('pointerdown', (e) => {
+        if (!hudEditMode) return;
+        e.preventDefault();
+        e.stopPropagation();
+        selectHudControl(id);
+        dragPid = e.pointerId;
+        startClientX = e.clientX;
+        startClientY = e.clientY;
+        startDx = hudLayout[id].dx;
+        startDy = hudLayout[id].dy;
+        el.classList.add('hudDragging');
+        if (el.setPointerCapture) {
+          try { el.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+      }, true);
+
+      el.addEventListener('pointermove', (e) => {
+        if (!hudEditMode || dragPid !== e.pointerId) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const vw = Math.max(320, window.innerWidth || 1280);
+        const vh = Math.max(240, window.innerHeight || 720);
+        const nextDx = clamp(startDx + (e.clientX - startClientX) / vw, -0.92, 0.92);
+        const nextDy = clamp(startDy + (e.clientY - startClientY) / vh, -0.88, 0.88);
+        hudLayout[id].dx = nextDx;
+        hudLayout[id].dy = nextDy;
+        applyHudItem(id);
+      }, true);
+
+      const endDrag = (e) => {
+        if (dragPid === null || (e && e.pointerId !== undefined && e.pointerId !== dragPid)) return;
+        dragPid = null;
+        el.classList.remove('hudDragging');
+        persistHudLayout();
+      };
+      el.addEventListener('pointerup', endDrag, true);
+      el.addEventListener('pointercancel', endDrag, true);
+      el.addEventListener('lostpointercapture', endDrag, true);
+    }
+
+    if (hudScaleSlider) {
+      hudScaleSlider.addEventListener('input', () => {
+        const val = clamp(Number(hudScaleSlider.value) / 100, 0.6, 1.6);
+        hudLayout[hudSelectedId].scale = val;
+        if (hudScaleVal) hudScaleVal.textContent = Math.round(val * 100) + '%';
+        applyHudItem(hudSelectedId);
+        persistHudLayout();
+      });
+    }
+    if (hudOpacitySlider) {
+      hudOpacitySlider.addEventListener('input', () => {
+        const val = clamp(Number(hudOpacitySlider.value) / 100, 0.2, 1.0);
+        hudLayout[hudSelectedId].opacity = val;
+        if (hudOpacityVal) hudOpacityVal.textContent = Math.round(val * 100) + '%';
+        applyHudItem(hudSelectedId);
+        persistHudLayout();
+      });
+    }
+    if (hudApplyAllBtn) {
+      hudApplyAllBtn.addEventListener('click', () => {
+        const cur = hudLayout[hudSelectedId] || defaultHudItem();
+        for (const id of HUD_CONTROL_IDS) {
+          hudLayout[id].scale = cur.scale;
+          hudLayout[id].opacity = cur.opacity;
+        }
+        applyAllHudItems();
+        persistHudLayout();
+      });
+    }
+    if (hudResetBtn) {
+      hudResetBtn.addEventListener('click', () => {
+        resetHudLayout();
+      });
+    }
+    if (hudSaveBtn) {
+      hudSaveBtn.addEventListener('click', () => {
+        closeHudEditor(true);
+      });
+    }
+    if (setEditHudBtn) {
+      setEditHudBtn.addEventListener('click', () => {
+        openHudEditor();
+      });
+    }
+
+    loadHudLayout();
+    applyAllHudItems();
+
+    // Offline Mode Indicator Lifecycle
     function updateOfflineUI() {
       const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
       if (offlineBadge) offlineBadge.classList.toggle('visible', offline);
     }
-    async function triggerNativeInstallOrGuide() {
-      if (isPwaInstalled()) {
-        updateInstallUI();
-        return;
-      }
-      if (deferredInstallPrompt) {
-        try {
-          deferredInstallPrompt.prompt();
-          const choice = await deferredInstallPrompt.userChoice;
-          if (choice && choice.outcome === 'accepted') {
-            deferredInstallPrompt = null;
-          }
-          updateInstallUI();
-          return;
-        } catch (_) {}
-      }
-      openInstallGuide();
-    }
-    function openInstallGuide() {
-      closeAllOverlays();
-      updateInstallUI();
-      if (installGuideOverlay) installGuideOverlay.classList.add('open');
-    }
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-      updateInstallUI();
-    });
-    window.addEventListener('appinstalled', () => {
-      deferredInstallPrompt = null;
-      updateInstallUI();
-      if (installGuideOverlay && installGuideOverlay.classList.contains('open')) {
-        syncMenuOverlays();
-      }
-    });
     window.addEventListener('online', updateOfflineUI);
     window.addEventListener('offline', updateOfflineUI);
-    updateInstallUI();
     updateOfflineUI();
-
-    if (menuInstallApp) {
-      menuInstallApp.addEventListener('click', () => {
-        triggerNativeInstallOrGuide();
-      });
-    }
-    if (setInstallBtn) {
-      setInstallBtn.addEventListener('click', () => {
-        triggerNativeInstallOrGuide();
-      });
-    }
-    if (btnInstallPromptNow) {
-      btnInstallPromptNow.addEventListener('click', () => {
-        triggerNativeInstallOrGuide();
-      });
-    }
-    if (btnInstallGuideClose) {
-      btnInstallGuideClose.addEventListener('click', () => {
-        syncMenuOverlays();
-      });
-    }
 
     menuSettings.addEventListener('click', () => {
       modalReturnTo = 'main';
       closeAllOverlays();
       updateSettingsUI();
-      updateInstallUI();
       settingsOverlay.classList.add('open');
     });
     menuHelp.addEventListener('click', () => {
@@ -10715,11 +10941,13 @@ void main() {
     window.addEventListener('resize', () => {
       renderer.resize(window.innerWidth, window.innerHeight);
       updateFullscreenUI();
+      applyAllHudItems();
     });
     window.addEventListener('orientationchange', () => {
       setTimeout(() => {
         renderer.resize(window.innerWidth, window.innerHeight);
         updateFullscreenUI();
+        applyAllHudItems();
       }, 120);
     });
     document.addEventListener('fullscreenchange', updateFullscreenUI);
@@ -10737,7 +10965,19 @@ void main() {
       openHangar: () => openHangar('main'),
       triggerEject: (reason) => triggerPlayerEject(sim, reason || 'building_crash'),
       toggleFullscreen: () => toggleFullscreenLandscape(),
-      openInstallGuide: () => openInstallGuide(),
+      openHudEditor: () => openHudEditor(),
+      closeHudEditor: (ret) => closeHudEditor(ret),
+      getHudLayout: () => JSON.parse(JSON.stringify(hudLayout)),
+      setHudItem: (id, patch) => {
+        if (!hudLayout[id]) return;
+        if (Number.isFinite(patch.dx)) hudLayout[id].dx = clamp(patch.dx, -0.92, 0.92);
+        if (Number.isFinite(patch.dy)) hudLayout[id].dy = clamp(patch.dy, -0.88, 0.88);
+        if (Number.isFinite(patch.scale)) hudLayout[id].scale = clamp(patch.scale, 0.6, 1.6);
+        if (Number.isFinite(patch.opacity)) hudLayout[id].opacity = clamp(patch.opacity, 0.2, 1.0);
+        applyHudItem(id);
+        persistHudLayout();
+      },
+      resetHudLayout: () => resetHudLayout(),
       engage: () => { sim.mode = 'playing'; syncMenuOverlays(); },
       step: (dt, customInput) => stepSimulation(sim, dt, customInput),
       playRadio: (key) => audio.queueRadio(key),
@@ -10750,8 +10990,8 @@ void main() {
         nearestEnemyMissileDist: Number.isFinite(sim.nearestEnemyMissileDist) ? Math.round(sim.nearestEnemyMissileDist) : null,
         isFullscreen: isFullscreenActive(),
         isLandscape: isLandscapeViewport(),
-        isPwaInstalled: isPwaInstalled(),
-        isPwaInstallable: !!deferredInstallPrompt,
+        hudEditMode,
+        hudSelectedId,
         isOnline: typeof navigator === 'undefined' ? true : navigator.onLine !== false,
         aircraftId: sim.aircraftId || 0,
         aircraftName: (AIRCRAFT_CATALOG[sim.aircraftId || 0] || AIRCRAFT_CATALOG[0]).name,
