@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - master
 
 jobs:
   build-android-apk:
@@ -17,7 +18,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: 'npm'
 
       - name: Setup Java 21 (Android Gradle)
         uses: actions/setup-java@v4
@@ -27,12 +27,12 @@ jobs:
 
       - name: Install web dependencies & build dist
         run: |
-          npm ci
+          npm install
           npm run build
 
       - name: Initialize Capacitor Android project
         run: |
-          npm install --no-save @capacitor/core @capacitor/cli @capacitor/android
+          npm install --no-save @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
           npx cap add android
           npx cap sync android
 
@@ -64,6 +64,7 @@ jobs:
       - name: Assemble Android Debug APK
         working-directory: android
         run: |
+          if [ -n "$ANDROID_HOME" ]; then echo "sdk.dir=$ANDROID_HOME" > local.properties; fi
           chmod +x gradlew
           ./gradlew assembleDebug
 
